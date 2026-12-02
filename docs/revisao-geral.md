@@ -4,6 +4,16 @@ Escopo: código, segurança, integração, celular/navegadores, visual e usabili
 Verificado: testes de banco (126+25), navegador (46/14/62/31), XSS (nenhum vetor), simulação de 6 aparelhos (Android/iOS/tablet) em Chromium. Não testado: Safari e Firefox reais; site publicado.
 Os itens 1–18 vêm de revisão de código por agente (feature-dev:code-reviewer), ainda não reproduzidos um a um.
 
+## STATUS (02/12/2026, fim do dia)
+Aplicado e publicado: itens 1, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18 e parte do 2, 4 e 6 (migração 12 no banco + código).
+- 4 (2FA do gerente): aviso no app + chave `require_manager_mfa` pronta, DESLIGADA até o gerente ativar o 2FA. Depois: `update public.app_settings set value='on' where key='require_manager_mfa';`
+- 5 (CPF no token): o dado agora é apagado do cadastro da conta assim que o cadastro é concluído (continua indo no cadastro inicial porque o e-mail de confirmação pode abrir em outro aparelho).
+- 2 (link com token): só aceita tipos de link do sistema e mostra o e-mail da conta que entrou. PKCE completo fica como melhoria futura.
+- 6 (CAPTCHA): falta criar a chave Turnstile (pendência do dono).
+- 16 (duplicação loja.js x supabase.js): não feito; refatoração para depois.
+## Pendências do dono
+- CAPTCHA Cloudflare Turnstile + Supabase; ativar 2FA do gerente; URL Configuration do Auth; company.js; revisão do advogado (conversar com a empresa, depois revisar de novo).
+
 ## Já corrigido (CSS, publicado)
 - Campos com 16px (iPhone não dá zoom), alvos de toque >= 40px (olho de senha, tema, rodapé).
 

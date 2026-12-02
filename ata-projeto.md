@@ -146,3 +146,10 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Migração 11 (`supabase/migracao-11-enderecos.sql`, também no schema.sql): tabela customer_addresses + funções my_addresses, save_my_address, set_default_address, delete_my_address; update_my_customer só muda telefone; export inclui endereços. Testada: 25 verificações em banco novo e migrado (repetida). STATUS: aplicada em produção em 20/11/2026 (aval do dono), permissões conferidas no banco real.
 - App, Produção > Produtos: cada produto mostra quantas unidades ainda faltam montar para completar os pedidos em andamento (e de quais pedidos); quem tem falta aparece primeiro. Faixa vermelha "Faltam N" na foto.
 - Produtos/Mostruário (20/11, madrugada): o que está reservado para um pedido deixa de aparecer como "montado livre" e aparece como "N reservados · #pedido (qtd)". Pedido editado para menos libera só a diferença; pedido cancelado ou finalizado devolve tudo aos montados livres (a regra já valia no banco; mudou só a exibição). Sem mudança de banco.
+
+
+## 02/12/2026 — Revisão geral e migração 12
+- Revisão multi-perspectiva (docs/revisao-geral.md). Celular: fonte 16px e alvos de toque.
+- Migração 12 (produção): rate limit com advisory lock; register_customer devolve {ok,error}; fotos de produto só do gerente e só URL do projeto; storage por pasta; cad apagado do metadata; cliente bloqueado com mensagem própria; delete_my_account anonimiza endereço na observação; RLS com (select ...); chave app_settings.require_manager_mfa (off).
+- App/loja: refresh de sessão resiliente, logout local, CSP restrito ao projeto, fallback de <dialog>, aviso de 2FA para o gerente, tela de erro na conta.
+- Pendente: ligar require_manager_mfa após 2FA do gerente; Turnstile; advogado.
