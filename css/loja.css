@@ -521,3 +521,10 @@ body.loja { background: var(--soft); }
 .pw-rules { width: 100%; box-sizing: border-box; }
 #f-data .modal-actions { margin-top: 16px; }
 .form-grid > div.s6 { grid-column: span 6; min-width: 0; }
+
+/* Revisão geral: celular (iOS não dá zoom em campos >=16px; alvos de toque >=40px) */
+@media (pointer: coarse), (max-width: 900px) {
+  .lj-search input, .lj-wrap input, .lj-wrap select, .lj-wrap textarea, dialog input, dialog select, dialog textarea { font-size: 16px; }
+  .lj-theme, .lg-theme { min-height: 40px; }
+  .lj-cols nav a, .lj-cols p a, .lj-copy a { display: inline-block; padding: 8px 0; }
+}
