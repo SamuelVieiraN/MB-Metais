@@ -153,3 +153,10 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Migração 12 (produção): rate limit com advisory lock; register_customer devolve {ok,error}; fotos de produto só do gerente e só URL do projeto; storage por pasta; cad apagado do metadata; cliente bloqueado com mensagem própria; delete_my_account anonimiza endereço na observação; RLS com (select ...); chave app_settings.require_manager_mfa (off).
 - App/loja: refresh de sessão resiliente, logout local, CSP restrito ao projeto, fallback de <dialog>, aviso de 2FA para o gerente, tela de erro na conta.
 - Pendente: ligar require_manager_mfa após 2FA do gerente; Turnstile; advogado.
+
+## 02/12/2026 (tarde) — Envio dos pedidos, lembrete de prazos e período
+- Fluxo do pedido: Em andamento -> Finalizar (dá baixa nos montados) -> **Aguardando envio** -> **Enviado** (o gerente marca; há botão para voltar a Aguardando se marcou por engano). Pedidos antigos 'concluido' contam como Enviado.
+- Migração 13 (`supabase/migracao-13-envio-pedidos.sql`, também no schema.sql): status novos, `finish_order` deixa em aguardando_envio, `ship_order(id, enviado)` só gerente. Testada: 11 verificações novas + 126 de regressão. Aplicada em produção em 02/12/2026.
+- Lembrete de prazos (só gerente): pedidos em andamento ou aguardando envio com entrega vencida ou nos próximos 3 dias. Aparece em janela ao entrar (depois do aviso de 2FA, se houver), na tela Hoje e no topo de Pedidos. Funcionário não vê.
+- Pedidos: filtros Em andamento / Aguardando envio / Enviados / Cancelados / Todos com contagem; seletor de período à direita (todo o período, este mês, mês passado, este ano, ano passado, datas escolhidas) contando por data do pedido ou entrega prevista; resumo com pedidos e unidades.
+- Testes: e2e_orders 28 + regressão (46/14/62/32), lógica e planilhas.

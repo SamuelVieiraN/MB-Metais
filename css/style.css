@@ -756,3 +756,17 @@ code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size:
 
 /* Revisão geral: alvo de toque do olho de senha */
 @media (pointer: coarse) { .field-btn { min-width: 40px; min-height: 40px; } }
+
+/* ---------- pedidos: contagem nos filtros, período e lembrete de prazos ---------- */
+.or-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; margin: 12px 0 4px; }
+.or-toolbar .chips { margin-top: 0; }
+.chip-n { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.08); font-size: 0.78em; font-weight: 700; text-align: center; }
+.chip.on .chip-n { background: rgba(255, 255, 255, 0.28); }
+:root[data-theme="dark"] .chip-n { background: rgba(255, 255, 255, 0.12); }
+.or-period { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.or-per-l { display: flex; flex-direction: column; gap: 2px; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+.or-per-l select, .or-per-l input { font-size: 0.88rem; padding: 6px 8px; min-height: 36px; }
+.or-summary { margin: 4px 0 10px; font-size: 0.88rem; }
+.dl-banner { margin: 12px 0; }
+.dl-list { margin: 6px 0 0; padding-left: 18px; }
+.dl-list li { margin: 3px 0; }

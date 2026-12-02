@@ -92,7 +92,7 @@
         <div class="modal-body">${bodyHtml}</div>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <div class="modal-actions">
-          <button type="button" class="btn ghost" data-action="close-modal">Cancelar</button>
+          <button type="button" class="btn ghost" data-action="close-modal">${esc(opts.cancelLabel || 'Cancelar')}</button>
           <button type="submit" class="btn primary">${esc(submitLabel || 'Salvar')}</button>
         </div>
       </form>`;

@@ -52,11 +52,13 @@
     const counts = (s.counts || []).filter((c) => c.status === 'pendente').length;
     const alloc = L.allocateReady(s.orders || [], s.products);
     const ready = (s.orders || []).filter((o) => o.status === 'aberto' && L.orderProgress(o, alloc[o.id], s.products, s.parts).complete).length;
+    const waiting = (s.orders || []).filter((o) => o.status === 'aguardando_envio').length;
     const low = L.lowStock(s.parts).length;
     const items = [];
     if (App.newRequests) items.push(['solicitacoes', `${int(App.newRequests)} solicitação(ões) de cliente da loja`, 'Aprove para virar pedido ou recuse com um motivo.', 'Ver solicitações']);
     if (receipts) items.push(['recebimento', `${int(receipts)} recebimento(s) esperando autorização`, 'As peças só entram no estoque depois que você autoriza.', 'Revisar']);
     if (ready) items.push(['pedidos', `${int(ready)} pedido(s) pronto(s) para finalizar`, 'Já há produtos montados suficientes; falta dar baixa.', 'Ver pedidos']);
+    if (waiting) items.push(['pedidos', `${int(waiting)} pedido(s) aguardando envio`, 'Finalizados e prontos para sair. Marque como enviado quando saírem.', 'Ver pedidos']);
     if (counts) items.push(['conferencia', `${int(counts)} contagem(ns) para aprovar`, 'O estoque só é corrigido depois da sua aprovação.', 'Revisar']);
     if (low) items.push(['reposicao', `${int(low)} peça(s) com estoque baixo`, 'No mínimo ou abaixo dele. Veja o que comprar.', 'Ver reposição']);
     if (!items.length) return '<div class="card hoje-ok"><b>Tudo em dia.</b><p class="muted">Nada esperando por você agora.</p></div>';
@@ -102,6 +104,7 @@
           <p class="muted">${date}. ${mgr ? 'Aqui estão as coisas que esperam uma decisão sua.' : 'O que você precisa fazer hoje.'}</p>
         </div>
       </section>
+      ${mgr && App.deadlineBanner ? App.deadlineBanner() : ''}
       ${agenda()}
       ${
         mgr

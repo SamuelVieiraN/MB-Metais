@@ -363,7 +363,7 @@
           api('/rest/v1/rpc/list_counts', { method: 'POST', body: { p_limit: 30 } }),
           api('/rest/v1/rpc/list_receipts', { method: 'POST', body: { p_limit: 100 } }),
           manager ? api('/rest/v1/rpc/list_price_log', { method: 'POST', body: { p_limit: 300 } }) : [],
-          api('/rest/v1/rpc/list_orders', { method: 'POST', body: { p_limit: 100 } }),
+          api('/rest/v1/rpc/list_orders', { method: 'POST', body: { p_limit: 300 } }),
           api('/rest/v1/rpc/list_ready_log', { method: 'POST', body: { p_limit: 100 } }),
         ]);
         const costOf = {};
@@ -592,6 +592,9 @@
       },
       async finishOrder(id) {
         await rpc('finish_order', { p_id: id });
+      },
+      async shipOrder(id, shipped) {
+        await rpc('ship_order', { p_id: id, p_shipped: shipped !== false });
       },
       async adjustReady(productId, delta, note, kind) {
         await rpc('adjust_ready', { p_product: productId, p_delta: Math.trunc(Number(delta)), p_note: note || '', p_kind: kind === 'venda' ? 'venda' : 'ajuste' });

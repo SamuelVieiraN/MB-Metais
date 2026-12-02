@@ -572,9 +572,26 @@
           p.ready -= it.qty;
           logReady(db, p, -it.qty, 'pedido', `Pedido #${o.num}`);
         }
-        o.status = 'concluido';
+        o.status = 'aguardando_envio';
         o.updatedAt = new Date().toISOString();
         o.log.push({ at: o.updatedAt, by: me().name || '', action: 'finalizado', detail: '' });
+        writeDb(db);
+      },
+      /** Envio (gerente): shipped=true marca como enviado; false volta para "aguardando envio". */
+      async shipOrder(id, shipped) {
+        needManager();
+        const db = readDb();
+        const o = db.orders.find((x) => x.id === id);
+        if (!o) throw new Error('Pedido não encontrado.');
+        if (shipped !== false) {
+          if (o.status !== 'aguardando_envio') throw new Error('Só um pedido finalizado, aguardando envio, pode ser marcado como enviado.');
+          o.status = 'enviado';
+        } else {
+          if (o.status !== 'enviado' && o.status !== 'concluido') throw new Error('Este pedido não está marcado como enviado.');
+          o.status = 'aguardando_envio';
+        }
+        o.updatedAt = new Date().toISOString();
+        o.log.push({ at: o.updatedAt, by: me().name || '', action: shipped !== false ? 'enviado' : 'voltou para aguardando envio', detail: '' });
         writeDb(db);
       },
       /** Ajuste manual dos montados (gerente). kind: 'ajuste' | 'venda' (venda direta, só saída). */

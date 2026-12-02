@@ -167,6 +167,28 @@
     return { ok: true, parts: newParts };
   }
 
+  /** Pedido já finalizado (aguardando envio ou enviado; 'concluido' é o nome antigo de enviado). */
+  const isFinished = (status) => status === 'aguardando_envio' || status === 'enviado' || status === 'concluido';
+
+  const DAY = 86400000;
+  const dayNum = (ymd) => Math.round(Date.parse(ymd + 'T00:00:00Z') / DAY);
+
+  /**
+   * Prazos que pedem atenção: pedidos em andamento ou aguardando envio com entrega vencida
+   * ou nos próximos `days` dias. today = 'AAAA-MM-DD'. Ordenados do mais atrasado para o mais longe.
+   * Devolve [{ o, diff, late }] (diff = dias até a entrega; negativo = atrasado).
+   */
+  function deadlineAlerts(orders, today, days) {
+    const limit = days == null ? 3 : days;
+    const t = dayNum(today);
+    return (orders || [])
+      .filter((o) => (o.status === 'aberto' || o.status === 'aguardando_envio') && o.due)
+      .map((o) => ({ o, diff: dayNum(o.due) - t }))
+      .filter((r) => r.diff <= limit)
+      .map((r) => ({ ...r, late: r.diff < 0 }))
+      .sort((a, b) => a.diff - b.diff);
+  }
+
   function lowStock(parts) {
     return parts.filter((p) => p.stock <= p.min);
   }
@@ -252,7 +274,7 @@
     const byProd = {};
     products.forEach((p) => (byProd[p.id] = p));
     const mine = alloc || {};
-    const done = order.status === 'concluido';
+    const done = isFinished(order.status);
     const lines = order.items.map((it) => {
       const have = done ? it.qty : Math.min(it.qty, mine[it.productId] || 0);
       return { productId: it.productId, name: it.name, code: it.code || '', qty: it.qty, have, missing: it.qty - have, reserved: Math.min(it.qty, it.reserved || 0), gone: !byProd[it.productId] };
@@ -282,6 +304,8 @@
     pendingByProduct,
     reservedByProduct,
     orderProgress,
+    isFinished,
+    deadlineAlerts,
     round2,
     partsById,
     stockMap,

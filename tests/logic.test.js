@@ -115,4 +115,27 @@ three[0].items[0].reserved = 999; // reserva maior que o pedido ou que o estoque
 a3 = L.allocateReady(three, { 0: 0 } && prods100);
 assert.strictEqual(a3.c.pr1, 30);
 
+
+// 12) Lembrete de prazos e envio dos pedidos
+const dl = [
+  { id: 'a', status: 'aberto', due: '2026-12-01' },          // atrasado 1 dia
+  { id: 'b', status: 'aguardando_envio', due: '2026-12-04' }, // em 2 dias
+  { id: 'c', status: 'aberto', due: '2026-12-20' },          // longe
+  { id: 'd', status: 'enviado', due: '2026-11-30' },         // já enviado: não avisa
+  { id: 'e', status: 'cancelado', due: '2026-12-01' },
+  { id: 'f', status: 'aberto', due: '' },
+];
+const al2 = L.deadlineAlerts(dl, '2026-12-02', 3);
+assert.deepStrictEqual(al2.map((r) => r.o.id), ['a', 'b']);
+assert.strictEqual(al2[0].late, true);
+assert.strictEqual(al2[0].diff, -1);
+assert.strictEqual(al2[1].diff, 2);
+assert.strictEqual(L.deadlineAlerts(dl, '2026-12-02', 20).length, 3);
+assert.ok(L.isFinished('aguardando_envio') && L.isFinished('enviado') && L.isFinished('concluido'));
+assert.ok(!L.isFinished('aberto') && !L.isFinished('cancelado'));
+// pedido aguardando envio conta como tudo montado, sem disputar produtos prontos
+const sh = { id: 's', status: 'aguardando_envio', date: '2026-09-01', items: [{ productId: 'pr1', name: 'A', qty: 9 }] };
+assert.strictEqual(L.orderProgress(sh, {}, prodsReady, parts).complete, true);
+assert.strictEqual(L.allocateReady([sh], prodsReady).s, undefined);
+
 console.log('Todos os testes passaram.');
