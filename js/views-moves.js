@@ -2,7 +2,7 @@
  * Aba "Movimentações": registro geral de tudo que entra e sai.
  * Zona 1 – Produtos (montagens, pedidos finalizados, vendas diretas, desmontagens, ajustes).
  * Zona 2 – Peças (entradas, saídas, consumo das montagens, recebimentos, conferências, estornos).
- * Um botão lateral fixo leva direto ao início de cada zona.
+ * Duas abas (Produtos / Peças) logo abaixo da explicação; mostra uma zona por vez.
  */
 (function (root) {
   'use strict';
@@ -11,6 +11,7 @@
   const { esc, int, $ } = root.UI;
 
   App.mvFilter = App.mvFilter || 'todos';
+  App.mvTab = App.mvTab || 'produtos';
 
   const KIND = { montagem: 'Montagem', pedido: 'Pedido finalizado', venda: 'Venda direta', desmontagem: 'Desmontagem', ajuste: 'Ajuste' };
   const PILL = { montagem: 'ok', pedido: 'info', venda: 'warn', desmontagem: 'bad', ajuste: 'warn' };
@@ -40,30 +41,30 @@
     const chips = [['todos', 'Todos'], ...Object.entries(KIND)]
       .map(([k, v]) => `<button class="chip ${App.mvFilter === k ? 'on' : ''}" data-action="mv-filter" data-id="${k}">${v}</button>`)
       .join('');
-    return `
-      <nav class="zone-nav" aria-label="Ir para">
-        <button data-action="mv-zone" data-id="zona-produtos" title="Ir para Produtos">Produtos</button>
-        <button data-action="mv-zone" data-id="zona-pecas" title="Ir para Peças">Peças</button>
-      </nav>
-      <section class="page-head">
-        <div>
-          <h1>Movimentações</h1>
-          <p class="muted">Registro geral: primeiro o que aconteceu com os <b>produtos</b> (montagem, pedidos, venda direta, desmontagem) e, logo abaixo, com as <b>peças</b>. Use os botões do lado para pular entre as duas partes.</p>
-        </div>
-      </section>
-      <section id="zona-produtos" class="zone">
-        <h2>Produtos</h2>
-        <div class="chips" style="margin:8px 0 12px">${chips}</div>
+    const tab = App.mvTab === 'pecas' ? 'pecas' : 'produtos';
+    const tabBtn = (id, label) => `<button class="mv-tab" role="tab" aria-selected="${tab === id}" data-action="mv-tab" data-id="${id}">${label}</button>`;
+    const body =
+      tab === 'produtos'
+        ? `<section id="zona-produtos" class="zone">
+        <div class="chips" style="margin:4px 0 12px">${chips}</div>
         <div class="table-wrap"><table>
           <thead><tr><th>Quando</th><th>Tipo</th><th>Produto</th><th class="right">Quantidade</th><th>Quem</th>${mgr ? '<th>Observação</th>' : ''}</tr></thead>
           <tbody id="mv-body">${productRows()}</tbody>
         </table></div>
-      </section>
-      <section id="zona-pecas" class="zone">
-        <h2>Peças</h2>
+      </section>`
+        : `<section id="zona-pecas" class="zone">
         <p class="muted" style="margin:4px 0 12px">Entradas, saídas e consumo das montagens.${mgr ? ' Lançou algo por engano? Use <b>Estornar</b>: o estoque volta e o estorno fica registrado.' : ''}</p>
         ${App.partsHistoryHtml()}
       </section>`;
+    return `
+      <section class="page-head">
+        <div>
+          <h1>Movimentações</h1>
+          <p class="muted">Registro geral do que entra e sai. Escolha abaixo: <b>Produtos</b> (montagem, pedidos, venda direta, desmontagem) ou <b>Peças</b> (entradas, saídas, consumo das montagens).</p>
+        </div>
+      </section>
+      <div class="mv-tabs" role="tablist" aria-label="Tipo de movimentação">${tabBtn('produtos', 'Produtos')}${tabBtn('pecas', 'Peças')}</div>
+      ${body}`;
   }
 
   Object.assign(App.actions, {
@@ -73,9 +74,9 @@
       App.render();
       window.scrollTo(0, y);
     },
-    'mv-zone': (id) => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    'mv-tab': (id) => {
+      App.mvTab = id === 'pecas' ? 'pecas' : 'produtos';
+      App.render();
     },
   });
 

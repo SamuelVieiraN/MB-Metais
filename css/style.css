@@ -574,10 +574,6 @@ tr.alert-row td { background: rgba(220, 120, 0, 0.09); }
 /* Movimentações: botão lateral que acompanha a rolagem */
 .zone { scroll-margin-top: 90px; margin-top: 8px; }
 .zone + .zone { margin-top: 30px; }
-.zone-nav { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; padding: 6px; box-shadow: var(--shadow-sm); }
-.zone-nav button { border: 0; background: var(--brand-soft); color: var(--brand-ink); font: inherit; font-weight: 700; font-size: 0.82rem; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
-.zone-nav button:hover { background: var(--brand); color: #fff; }
-@media (max-width: 640px) { .zone-nav { right: 6px; padding: 4px; } .zone-nav button { padding: 8px 9px; font-size: 0.75rem; } }
 
 /* Tela Hoje */
 .hoje-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
@@ -783,3 +779,8 @@ code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size:
 .tgl-txt { color: var(--muted); min-width: 64px; }
 .tgl input:checked ~ .tgl-txt { color: #1d8657; }
 @media (prefers-reduced-motion: reduce) { .tgl-track, .tgl-knob { transition: none; } }
+
+.mv-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 14px; background: var(--brand-soft); border-radius: 999px; }
+.mv-tab { border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-weight: 700; padding: 10px 26px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+.mv-tab:hover { background: rgba(255,255,255,.5); }
+.mv-tab[aria-selected="true"] { background: var(--brand); color: #fff; box-shadow: 0 3px 10px rgba(11,110,127,.3); }
