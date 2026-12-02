@@ -188,6 +188,15 @@
       App.loadError = e.message || 'Não consegui carregar os dados.';
     }
     App.render(true);
+    if (!App.auth.isDemo && App.isManager()) setTimeout(() => nudge2fa(), 500);
+  }
+
+  // o gerente tem acesso a tudo (custos, preços, usuários): lembra de ligar a verificação em 2 etapas
+  async function nudge2fa() {
+    try {
+      const f = await App.auth.mfa.list();
+      if (!f.length && App.user && App.actions.security) App.actions.security();
+    } catch (e) { /* sem rede: não incomoda */ }
   }
 
   async function logout() {

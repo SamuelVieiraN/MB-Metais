@@ -54,18 +54,37 @@
     return `Erro inesperado do servidor (${status}).`;
   }
 
+  // uma renovação por vez (várias chamadas em paralelo não disputam o mesmo refresh_token)
+  let refreshing = null;
   async function refreshIfNeeded() {
     if (!session) return;
     if (session.expires_at - 60 > Date.now() / 1000) return;
-    const res = await fetch(`${base}/auth/v1/token?grant_type=refresh_token`, {
-      method: 'POST',
-      headers: { apikey: anon, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: session.refresh_token }),
-    });
+    if (!refreshing) {
+      refreshing = doRefresh().finally(() => {
+        refreshing = null;
+      });
+    }
+    return refreshing;
+  }
+  async function doRefresh() {
+    let res;
+    try {
+      res = await fetch(`${base}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: anon, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: session.refresh_token }),
+      });
+    } catch (e) {
+      // sem internet (ou Safari "Load failed"): mantém a sessão guardada, o app tenta de novo depois
+      throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.');
+    }
     if (!res.ok) {
-      saveSession(null);
-      onSessionLost();
-      throw new Error('Sua sessão expirou. Entre de novo.');
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        saveSession(null);
+        onSessionLost();
+        throw new Error('Sua sessão expirou. Entre de novo.');
+      }
+      throw new Error('Sem conexão com o servidor: o serviço está instável. Tente de novo em instantes.');
     }
     saveSession(toSession(await res.json()));
   }
@@ -221,7 +240,7 @@
         }
         return r.user;
       } catch (e) {
-        if (/conexão/i.test(e.message)) throw e;
+        if (/conexão|instável/i.test(e.message)) throw e;
         saveSession(null);
         return null;
       }
@@ -311,7 +330,7 @@
       saveSession(null);
       if (token) {
         try {
-          await fetch(`${base}/auth/v1/logout`, { method: 'POST', headers: { apikey: anon, Authorization: `Bearer ${token}` } });
+          await fetch(`${base}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: anon, Authorization: `Bearer ${token}` } });
         } catch (e) {
           /* sair localmente já basta */
         }
@@ -335,12 +354,12 @@
       async load() {
         const manager = isManager();
         const [parts, products, bom, moves, costs, prices, counts, receipts, plog, orders, rlog] = await Promise.all([
-          getAll('parts', 'select=id,code,name,stock,min,photo_url&order=name.asc'),
-          getAll('products', 'select=id,code,name,category,photo_url,photos,guide,ready&order=name.asc'),
-          getAll('bom', 'select=product_id,part_id,qty'),
+          getAll('parts', 'select=id,code,name,stock,min,photo_url&order=name.asc,id.asc'),
+          getAll('products', 'select=id,code,name,category,photo_url,photos,guide,ready&order=name.asc,id.asc'),
+          getAll('bom', 'select=product_id,part_id,qty&order=product_id.asc,part_id.asc'),
           api('/rest/v1/rpc/list_movements', { method: 'POST', body: { p_limit: 500 } }),
-          manager ? getAll('part_costs', 'select=part_id,cost') : [],
-          manager ? getAll('product_prices', 'select=product_id,price') : [],
+          manager ? getAll('part_costs', 'select=part_id,cost&order=part_id.asc') : [],
+          manager ? getAll('product_prices', 'select=product_id,price&order=product_id.asc') : [],
           api('/rest/v1/rpc/list_counts', { method: 'POST', body: { p_limit: 30 } }),
           api('/rest/v1/rpc/list_receipts', { method: 'POST', body: { p_limit: 100 } }),
           manager ? api('/rest/v1/rpc/list_price_log', { method: 'POST', body: { p_limit: 300 } }) : [],
@@ -468,6 +487,7 @@
       /** photo: { blob } para trocar, ou null para remover. oldUrl: foto atual (para limpar). */
       async setPhoto(kind, id, photo, oldUrl) {
         let url = null;
+        let newPath = null;
         if (photo && photo.blob) {
           const path = `${kind}s/${id}-${Date.now()}.jpg`;
           await api(`/storage/v1/object/${BUCKET}/${path}`, {
@@ -476,8 +496,20 @@
             body: photo.blob,
           });
           url = publicUrl(path);
+          newPath = path;
         }
-        await rpc('set_photo', { p_kind: kind, p_id: id, p_url: url });
+        try {
+          await rpc('set_photo', { p_kind: kind, p_id: id, p_url: url });
+        } catch (e) {
+          if (newPath) {
+            try {
+              await api(`/storage/v1/object/${BUCKET}/${newPath}`, { method: 'DELETE' });
+            } catch (e2) {
+              /* sobra um arquivo; não atrapalha */
+            }
+          }
+          throw e;
+        }
         const old = pathFromUrl(oldUrl);
         if (old) {
           try {

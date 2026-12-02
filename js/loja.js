@@ -82,10 +82,14 @@
       throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.');
     }
     if (!res.ok) {
-      saveSession(null);
-      me = null;
-      renderTop();
-      throw new Error('Sua sessão expirou. Entre de novo.');
+      // só encerra a sessão se o servidor recusou de verdade; instabilidade (429/5xx) não derruba o login
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        saveSession(null);
+        me = null;
+        renderTop();
+        throw new Error('Sua sessão expirou. Entre de novo.');
+      }
+      throw new Error('O servidor está instável agora. Tente de novo em instantes.');
     }
     saveSession(toSession(await res.json()));
   }
@@ -124,7 +128,8 @@
     try {
       me = await rpc('my_customer', {}, true);
     } catch (e) {
-      if (/não autorizado/i.test(e.message)) me = { staff: true };
+      if (/bloqueada/i.test(e.message)) me = { blocked: true };
+      else if (/não autorizado/i.test(e.message)) me = { staff: true };
       else throw e;
     }
     return me;
@@ -977,6 +982,10 @@
 
   async function afterLogin() {
     await loadMe();
+    if (me.blocked) {
+      await signOut(true);
+      return openAuth('entrar', 'Esta conta está bloqueada. Fale com a empresa para saber mais.');
+    }
     if (me.staff) {
       await signOut(true);
       return openAuth('entrar', 'Esta conta é da equipe da empresa e não serve para pedidos. Use um e-mail de cliente.');
@@ -1085,7 +1094,7 @@
     recoverMode = false;
     if (token) {
       try {
-        await fetch(`${base}/auth/v1/logout`, { method: 'POST', headers: { apikey: anon, Authorization: `Bearer ${token}` } });
+        await fetch(`${base}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: anon, Authorization: `Bearer ${token}` } });
       } catch (e) {
         /* sair daqui já basta */
       }
@@ -1124,7 +1133,8 @@
     if (!form.accept.checked) return showErr('Aceite os Termos de Uso e a Política de Privacidade para continuar.');
     busy(btn, true);
     try {
-      await rpc('register_customer', { p_data: cad, p_terms: CO.termsVersion }, true);
+      const r = await rpc('register_customer', { p_data: cad, p_terms: CO.termsVersion }, true);
+      if (r && r.ok === false) throw new Error(r.error || 'Não foi possível concluir o cadastro.');
       await loadMe();
       renderTop();
       closeDlg();
@@ -1309,7 +1319,14 @@
           await loadMe();
         } catch (e) {
           toast(e.message, 'error');
+          main.innerHTML = `<section class="lj-wrap"><div class="dr-empty"><h2>Não foi possível carregar a sua conta</h2><p>${esc(e.message)}</p><button class="btn primary" data-act="retry-account" type="button">Tentar de novo</button></div></section>`;
+          return;
         }
+      }
+      if (me && me.blocked) {
+        await signOut(true);
+        main.innerHTML = viewCatalog();
+        return openAuth('entrar', 'Esta conta está bloqueada. Fale com a empresa para saber mais.');
       }
       if (me && me.staff) {
         await signOut(true);
@@ -1341,6 +1358,7 @@
   }
 
   const A = {
+    'retry-account': () => route(),
     theme: () => {
       const dark = !isDark();
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -1776,7 +1794,8 @@
     const p = new URLSearchParams(h);
     history.replaceState(null, '', location.pathname + location.search + '#/');
     if (p.get('error_description')) return { error: p.get('error_description').replace(/\+/g, ' ') };
-    if (p.get('access_token')) {
+    // só aceita os tipos de link que o próprio sistema envia (cadastro, recuperação de senha, troca de e-mail)
+    if (p.get('access_token') && /^(signup|recovery|magiclink|invite|email_change)$/.test(p.get('type') || '')) {
       saveSession({
         access_token: p.get('access_token'),
         refresh_token: p.get('refresh_token'),
@@ -1794,7 +1813,7 @@
     if (session) {
       try {
         await loadMe();
-        if (me.staff) {
+        if (me.staff || me.blocked) {
           await signOut(true);
         }
       } catch (e) {
@@ -1808,19 +1827,19 @@
       acTab = 'seguranca';
       recoverMode = true;
       location.hash = '#/conta';
-      toast('Crie agora a sua nova senha.');
+      toast(`Conta ${me && me.email ? me.email : ''}: crie agora a sua nova senha. Não reconhece esta conta? Saia e peça um novo link.`);
     } else if (link && session && me && me.registered === false) {
       try {
         if (await rpc('complete_registration', {}, true)) {
           await loadMe();
           renderTop();
-          toast('E-mail confirmado! Conta pronta.');
+          toast(`E-mail confirmado! Você entrou como ${me.email || 'a sua conta'}.`);
           route();
         } else openComplete('E-mail confirmado! Falta completar o seu cadastro.');
       } catch (e) {
         openComplete('E-mail confirmado! Falta completar o seu cadastro.');
       }
-    } else if (link && session && me && me.registered) toast('E-mail confirmado! Conta pronta.');
+    } else if (link && session && me && me.registered) toast(`E-mail confirmado! Você entrou como ${me.email || 'a sua conta'}.`);
   }
 
   start();

@@ -50,6 +50,7 @@
         `<p><span class="pill ok">${icons.check} Verificação em 2 etapas ativa</span></p>
          <p class="muted">Toda vez que você entrar, além da senha, o sistema pede o código do app autenticador.</p>`,
         async () => {
+          if (App.isManager()) return { error: 'A verificação em 2 etapas é obrigatória para o gerente (acesso a custos, preços e usuários).' };
           const ok = await confirmBox('Desativar a verificação em 2 etapas? A conta fica protegida só pela senha.', 'Desativar', true);
           if (!ok) return { error: 'Nada foi alterado.' };
           for (const f of factors) await App.auth.mfa.disable(f.id);
