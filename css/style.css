@@ -770,3 +770,16 @@ code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size:
 .dl-banner { margin: 12px 0; }
 .dl-list { margin: 6px 0 0; padding-left: 18px; }
 .dl-list li { margin: 3px 0; }
+
+/* Interruptor estilo iOS: verde = ativo, cinza = desligado */
+.tgl { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 0.85rem; min-height: 40px; user-select: none; }
+.tgl input { position: absolute; left: 0; top: 50%; width: 52px; height: 32px; margin: 0; transform: translateY(-50%); opacity: 0; cursor: pointer; z-index: 1; }
+.tgl-track { position: relative; flex: none; width: 52px; height: 32px; border-radius: 999px; background: #b8bcc4; transition: background 0.2s ease; }
+.tgl-knob { position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.3); transition: transform 0.2s ease; }
+.tgl input:checked + .tgl-track { background: #2fb457; }
+.tgl input:checked + .tgl-track .tgl-knob { transform: translateX(20px); }
+.tgl input:focus-visible + .tgl-track { outline: 3px solid rgba(47,180,87,.45); outline-offset: 2px; }
+.tgl input:disabled + .tgl-track { opacity: .5; }
+.tgl-txt { color: var(--muted); min-width: 64px; }
+.tgl input:checked ~ .tgl-txt { color: #1d8657; }
+@media (prefers-reduced-motion: reduce) { .tgl-track, .tgl-knob { transition: none; } }

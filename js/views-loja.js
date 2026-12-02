@@ -54,10 +54,10 @@
         const r = rowOf(p.id);
         const img = (p.photos && p.photos[0]) || p.photo;
         return `<tr data-pid="${esc(p.id)}" class="${draft[p.id] ? 'dirty' : ''}">
-          <td><label class="switch"><input type="checkbox" data-cf="published" ${r.published ? 'checked' : ''} aria-label="Mostrar ${esc(p.name)} na loja" /><span>${r.published ? 'Na loja' : 'Fora'}</span></label></td>
+          <td><label class="tgl" title="Mostrar ${esc(p.name)} na loja"><input type="checkbox" role="switch" data-cf="published" ${r.published ? 'checked' : ''} aria-label="Mostrar ${esc(p.name)} na loja" /><span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span><span class="tgl-txt">${r.published ? 'Ativo' : 'Desligado'}</span></label></td>
           <td><div class="ord-prod">${img ? `<img class="mini" src="${esc(img)}" alt="" loading="lazy" />` : ''}<span><b>${esc(p.name)}</b><br><small class="muted">${esc(p.code || p.category || '')}</small></span></div></td>
           <td><input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" data-cf="price" value="${r.price === null ? '' : esc(r.price)}" placeholder="${p.price ? 'venda: ' + esc(brl(p.price)) : 'R$'}" aria-label="Preço de vitrine" /></td>
-          <td><label class="switch"><input type="checkbox" data-cf="show_price" ${r.show_price ? 'checked' : ''} aria-label="Mostrar o preço na loja" /><span>${r.show_price ? 'Mostra' : 'Sob consulta'}</span></label></td>
+          <td><label class="tgl" title="Mostrar o preço de ${esc(p.name)} na loja"><input type="checkbox" role="switch" data-cf="show_price" ${r.show_price ? 'checked' : ''} aria-label="Mostrar o preço de ${esc(p.name)} na loja" /><span class="tgl-track" aria-hidden="true"><span class="tgl-knob"></span></span><span class="tgl-txt">${r.show_price ? 'Ativo' : 'Desligado'}</span></label></td>
           <td><input type="text" maxlength="400" data-cf="blurb" value="${esc(r.blurb)}" placeholder="Descrição curta (opcional)" aria-label="Descrição curta" /></td>
         </tr>`;
       })
@@ -77,7 +77,7 @@
       <section class="page-head">
         <div>
           <h1>Catálogo da loja</h1>
-          <p class="muted">Marque o que aparece para os clientes. Por padrão o preço fica como <b>Sob consulta</b>; se quiser mostrar, informe o valor e ligue <b>Mostra</b>. O preço de vitrine é só seu: o funcionário nunca o vê.</p>
+          <p class="muted">Ligue o botão <b>Na loja online</b> (verde) para o produto aparecer aos clientes. O preço fica oculto (a loja mostra "Sob consulta"); para exibi-lo, informe o valor e ligue <b>Mostrar preço</b>. O preço de vitrine é só seu: o funcionário nunca o vê.</p>
         </div>
         <div class="actions">
           <a class="btn" href="loja" target="_blank" rel="noopener">${icons.link} Abrir a loja</a>
@@ -91,7 +91,7 @@
         <div class="chips">${chip('todos', 'Todos')}${chip('na-loja', `Na loja (${published})`)}${chip('fora', 'Fora da loja')}</div>
       </div>
       <div class="table-wrap"><table class="cat-table">
-        <thead><tr><th>Loja</th><th>Produto</th><th>Preço de vitrine (R$)</th><th>Preço</th><th>Descrição curta</th></tr></thead>
+        <thead><tr><th>Na loja online</th><th>Produto</th><th>Preço de vitrine (R$)</th><th>Mostrar preço</th><th>Descrição curta</th></tr></thead>
         <tbody id="cat-body">${catRows()}</tbody>
       </table></div>
       <p class="hint" style="margin-top:10px">Os clientes veem o nome, o código, as fotos, a descrição e se há pronta entrega. Peças, custos, ficha técnica e quantidades nunca aparecem na loja.</p>`;
@@ -111,8 +111,8 @@
     if (same) delete draft[pid];
     else draft[pid] = base;
     tr.classList.toggle('dirty', !same);
-    $('.switch span', $('[data-cf=published]', tr).closest('.switch')).textContent = base.published ? 'Na loja' : 'Fora';
-    $('.switch span', $('[data-cf=show_price]', tr).closest('.switch')).textContent = base.show_price ? 'Mostra' : 'Sob consulta';
+    $('.tgl-txt', $('[data-cf=published]', tr).closest('.tgl')).textContent = base.published ? 'Ativo' : 'Desligado';
+    $('.tgl-txt', $('[data-cf=show_price]', tr).closest('.tgl')).textContent = base.show_price ? 'Ativo' : 'Desligado';
     const b = $('[data-action=cat-save]');
     if (b) {
       const n = draftCount();
