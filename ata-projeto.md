@@ -1,6 +1,6 @@
 # Ata do projeto — Sistema de Estoque e Montagem (M&B Metais)
 
-Atualizada em 22/10/2026 (17:00).
+Atualizada em 21/12/2026.
 
 ## Objetivo
 Controlar estoque de peças (torneiras, duchas, acessórios), fichas técnicas dos produtos, quanto dá para montar de cada um (mostruário e simulação), custos/preço/margem, com visões de gerente e funcionário.
@@ -25,7 +25,7 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Nome fantasia: M&B Industria e Comercio de Metais (grafia como informada, sem acentos)
 - CNPJ: 44.702.361/0001-55
 - Endereço: Rua A (Lot Laguna Park 6), 107, Lagoa Redonda, Fortaleza/CE, CEP 60831-222
-- Logo e catálogo: a receber (previsto 16/10/2026)
+- Logo e papelaria: recebidos em 21/12/2026 e aplicados (ver docs/identidade-visual.md). Catálogo: a receber.
 
 ## Histórico de entregas
 1. Versão 1: estoque, mostruário, simulação, financeiro, perfis (dados no navegador).
@@ -109,8 +109,7 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Loja (20/11, noite): início virou banner de divulgação rotativo (troca a cada 6 s, setas, pontinhos, pausa ao passar o mouse; slides: marca, pronta entrega com fotos, cadastro rápido, atendimento; textos próprios opcionais em `banners` no js/company.js). Janelas de entrar/criar conta refeitas em PT-BR: abas Entrar/Criar conta, campos com ícone, olho para mostrar a senha, "Esqueci a senha", aviso LGPD e rodapé "Ainda não tem conta?".
 
 ## Pendências / próximos passos
-- Identidade visual da empresa: o usuário vai buscar catálogo/logo (previsto para 16/10) para personalizar cores, logo e rodapé.
-- Habilidade "designer-mb-metais" salva (10 ideias de visual/cores/estrutura); aplicar quando a logo chegar.
+- Identidade visual: aplicada em 21/12/2026. Faltam, se o designer enviar: logo em vetor original (.ai/.svg) e o catálogo.
 - Enviar uma planilha Excel real da empresa para ajustar a importação.
 - Cadastrar peças, fichas técnicas e fotos reais.
 - Backup: o plano gratuito do Supabase não faz backup automático; exportar o Excel com valores toda semana.
