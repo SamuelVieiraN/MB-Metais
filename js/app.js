@@ -54,8 +54,18 @@
     const demoUsers = demo ? root.Auth.demoUsers : [];
     $('#login-screen').innerHTML = `
       <section class="login-art" aria-hidden="true">
+        <svg class="la-curves" viewBox="0 0 600 900" preserveAspectRatio="none" focusable="false">
+          <path d="M 410 0 C 290 300 330 720 480 900 L 600 900 L 600 0 Z" fill="#2d6b6e" />
+          <path d="M 455 0 C 345 300 385 700 545 900 L 600 900 L 600 0 Z" fill="#4fc7c9" />
+          <path d="M 545 0 C 445 280 475 640 600 880 L 600 0 Z" fill="var(--bg)" />
+          <path d="M 600 880 L 600 900 L 545 900 Z" fill="var(--bg)" />
+        </svg>
         <img class="login-logo" src="img/logo-mb-escuro.svg" alt="" />
-        <p class="la-foot">Indústria e comércio de metais<br />Fortaleza · Ceará</p>
+        <ul class="la-contact">
+          <li><i>${icons.phone}</i><span>${esc((root.COMPANY && root.COMPANY.phone) || '(85) 99605-9874')}</span></li>
+          <li><i>${icons.mail}</i><span>${esc((root.COMPANY && root.COMPANY.email) || 'vendas@mbmetais.com.br')}</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span>Fortaleza / CE</span></li>
+        </ul>
       </section>
       <section class="login-panel">
         <div class="login-card">

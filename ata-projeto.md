@@ -199,3 +199,4 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Painel esquerdo marinho liso com curvas finas (`img/curvas.svg`, desenho próprio) e uma única logo; fora círculos, lista de benefícios e logo repetida.
 - Formulário sem cartão, alinhado à esquerda: "Painel da equipe / Entrar", botão na cor da marca (7718), "Esqueceu a senha? Fale com a gerência." e nota de segurança curta. Celular: faixa marinho com a logo no topo.
 - Pendente: aplicar o mesmo tratamento ao login da loja; opção B (foto real do produto com véu marinho) quando houver foto.
+- Login da equipe (revisão): painel esquerdo agora segue o cartão e a sacola da papelaria: marinho com faixas curvas em verde-azulado (#2d6b6e e #4fc7c9) e contatos com ícones em círculo; formulário centralizado na metade direita. Curvas em SVG inline (usa a cor de fundo do tema).
