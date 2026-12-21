@@ -54,23 +54,15 @@
     const demoUsers = demo ? root.Auth.demoUsers : [];
     $('#login-screen').innerHTML = `
       <section class="login-art" aria-hidden="true">
-        <div class="login-art-inner">
-          <img class="login-logo" src="img/logo-mb-escuro.svg" alt="M&amp;B Metais" />
-          <h2>Estoque &amp; Montagem</h2>
-          <p>Do estoque de peças ao produto final, num só lugar.</p>
-          <ul>
-            <li>${icons.check}<span>Quanto dá para montar, na hora</span></li>
-            <li>${icons.check}<span>Custos e margens só para a gerência</span></li>
-            <li>${icons.check}<span>Catálogo com fotos e planilhas Excel</span></li>
-          </ul>
-        </div>
+        <img class="login-logo" src="img/logo-mb-escuro.svg" alt="" />
+        <p class="la-foot">Indústria e comércio de metais<br />Fortaleza · Ceará</p>
       </section>
       <section class="login-panel">
         <div class="login-card">
           <div class="lc-head">
-            <span class="lc-logo"><img class="logo-l" src="img/logo-mb.svg" alt="M&amp;B Metais" /><img class="logo-d" src="img/logo-mb-escuro.svg" alt="" /></span>
-            <h1>Acesso da equipe</h1>
-            <p class="muted">Entre com o e-mail e a senha cadastrados pela gerência.</p>
+            <p class="lc-eyebrow">Painel da equipe</p>
+            <h1>Entrar</h1>
+            <p class="muted">Use o e-mail e a senha cadastrados pela gerência.</p>
           </div>
           ${
             demo
@@ -79,7 +71,7 @@
           }
           <form id="login-form" novalidate>
             <label>E-mail
-              <span class="field">${icons.mail}<input name="email" type="email" autocomplete="username" inputmode="email" placeholder="voce@empresa.com" required /></span>
+              <span class="field">${icons.mail}<input name="email" type="email" autocomplete="username" inputmode="email" placeholder="nome@mbmetais.com.br" required /></span>
             </label>
             <label>Senha
               <span class="field">${icons.lock}<input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required />
@@ -88,7 +80,8 @@
             <p class="form-error" id="login-error" role="alert" ${error ? '' : 'hidden'}>${esc(error || '')}</p>
             <button class="btn primary big lc-btn" type="submit">Entrar</button>
           </form>
-          <p class="lc-safe">${icons.lock}<span>Conexão protegida. Seus dados seguem a LGPD e cada acesso fica registrado.</span></p>
+          <p class="lc-help">Esqueceu a senha? Fale com a gerência.</p>
+          <p class="lc-safe">${icons.lock}<span>Conexão protegida. Acessos são registrados, conforme a LGPD.</span></p>
           ${
             demo
               ? `<div class="demo-quick">

@@ -194,3 +194,8 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 
 ## 21/12/2026 (tarde) — Busca na Simulação
 - Campo de busca no topo de "Quanto montar": filtra por nome, código ou categoria, sem diferenciar acentos/maiúsculas. Quantidades já digitadas ficam guardadas mesmo fora do filtro (aviso mostra quantos).
+
+## 21/12/2026 (tarde) — Nova tela de entrada da equipe (opção A, sóbria)
+- Painel esquerdo marinho liso com curvas finas (`img/curvas.svg`, desenho próprio) e uma única logo; fora círculos, lista de benefícios e logo repetida.
+- Formulário sem cartão, alinhado à esquerda: "Painel da equipe / Entrar", botão na cor da marca (7718), "Esqueceu a senha? Fale com a gerência." e nota de segurança curta. Celular: faixa marinho com a logo no topo.
+- Pendente: aplicar o mesmo tratamento ao login da loja; opção B (foto real do produto com véu marinho) quando houver foto.
