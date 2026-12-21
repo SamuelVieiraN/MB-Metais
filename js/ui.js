@@ -158,34 +158,41 @@
   }
 
   // ---------- seletor com "pílula" que desliza (estilo iOS) ----------
-  // Cada barra (abas internas, Produtos/Peças...) ganha uma pílula que anda do item
-  // anterior até o novo, em vez de trocar de cor de repente.
+  // Em toda barra com mais de uma opção (abas, menu, filtros), a pílula sai do item
+  // anterior e desliza até o novo, dando a ideia de "transferir" a seleção.
   const thumbPos = {};
-  function slideThumbs() {
+  const SEGS = [
+    { sel: '.subtabs', cur: '[aria-current="page"]' },
+    { sel: '#tabs', cur: '[aria-current="page"]' },
+    { sel: '#tabbar', cur: '[aria-current="page"]' },
+    { sel: '.mv-tabs', cur: '[aria-selected="true"]' },
+    { sel: '.chips, .cat-chips', cur: '.chip.on', only: true },
+  ];
+  function slideThumbs(snap) {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    [['.subtabs', '[aria-current="page"]'], ['.mv-tabs', '[aria-selected="true"]']].forEach(([sel, cur]) => {
-      const bar = $(sel);
-      if (!bar) return;
-      const item = bar.querySelector(cur);
-      if (!item) return;
-      let thumb = bar.querySelector('.thumb');
-      if (!thumb) {
-        thumb = document.createElement('span');
-        thumb.className = 'thumb';
-        thumb.setAttribute('aria-hidden', 'true');
-        bar.prepend(thumb);
-      }
-      const to = { x: item.offsetLeft, w: item.offsetWidth };
-      const from = thumbPos[sel];
-      thumbPos[sel] = to;
-      const put = (p) => (thumb.style.cssText = `transform:translateX(${p.x}px);width:${p.w}px`);
-      if (!from || calm) return put(to);
-      put(from);
-      void thumb.offsetWidth;
-      thumb.classList.add('go');
-      put(to);
-      const sc = bar.scrollWidth > bar.clientWidth ? item : null;
-      if (sc && sc.scrollIntoView) sc.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    const tab = (window.App && window.App.tab) || '';
+    SEGS.forEach(({ sel, cur }) => {
+      $$(sel).forEach((bar, n) => {
+        const item = bar.querySelector(cur);
+        if (!item || item.offsetWidth === 0) return;
+        let thumb = bar.querySelector(':scope > .seg-thumb');
+        if (!thumb) {
+          thumb = document.createElement('span');
+          thumb.className = 'seg-thumb';
+          thumb.setAttribute('aria-hidden', 'true');
+          bar.prepend(thumb);
+        }
+        const key = sel + n + (bar.dataset.seg || tab);
+        const to = { x: item.offsetLeft, y: item.offsetTop, w: item.offsetWidth, h: item.offsetHeight };
+        const from = thumbPos[key];
+        thumbPos[key] = to;
+        const put = (p) => (thumb.style.cssText = `transform:translate(${p.x}px,${p.y}px);width:${p.w}px;height:${p.h}px`);
+        if (!from || calm || snap) return put(to);
+        put(from);
+        void thumb.offsetWidth;
+        thumb.classList.add('go');
+        put(to);
+      });
     });
   }
 

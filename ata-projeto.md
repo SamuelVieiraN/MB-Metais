@@ -186,3 +186,8 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Textos: removido "Clique" de duas mensagens. Efeito de "onda" (Material) removido.
 - Segurança (guia Apple): já atendidos — `autocomplete` correto (usuário/senha/código de 2 fatores), 2FA do gerente, limite de tentativas. Ideia futura: chaves de acesso (passkeys/WebAuthn) para o gerente, quando o Supabase oferecer suporte estável.
 - Limite: testado no Chromium (390 px); não há Safari/iPhone real no ambiente — conferir no aparelho. Vibração (haptics) não existe no Safari do iPhone.
+
+## 21/12/2026 (tarde) — Ajustes do acabamento iOS
+- Corrigido: a pílula deslizante usava a classe `.thumb`, igual à da miniatura de foto das Peças, e deformou os ícones de foto. Agora é `.seg-thumb`.
+- A pílula "transfere" a seleção: sai do item anterior e desliza até o novo (0,34 s, curva suave sem lentidão). Vale para abas internas, menu lateral, barra de abas do celular, Produtos/Peças e filtros (chips). Só anima na mesma tela; recalcula ao redimensionar.
+- Pedidos: "O que foi pedido" virou lista, um produto por linha, com a quantidade alinhada.

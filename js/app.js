@@ -276,6 +276,7 @@
     document.documentElement.classList.toggle('sb-min', min);
     store.set('mb:menu', min ? 'min' : 'max');
     renderSbToggle();
+    setTimeout(() => UI.slideThumbs(true), 320);
   }
   const setDrawer = (open) => document.body.classList.toggle('sb-open', open);
 
@@ -341,7 +342,7 @@
       .join('');
     $('#subtabs').innerHTML =
       cur.tabs.length > 1
-        ? `<div class="subtabs">${cur.tabs
+        ? `<div class="subtabs" data-seg="g-${cur.id}">${cur.tabs
             .map((t) => `<button class="subtab" data-tab="${t.id}" ${t.id === App.tab ? 'aria-current="page"' : ''}>${t.label}</button>`)
             .join('')}</div>`
         : '';
@@ -1452,6 +1453,13 @@
       Promise.resolve()
         .then(() => fn(btn.dataset.id, btn, e))
         .catch((err) => toast((err && err.message) || 'Algo deu errado.', 'error'));
+    });
+
+    // pílulas deslizantes: recalcula ao girar/redimensionar a tela
+    let rz;
+    window.addEventListener('resize', () => {
+      clearTimeout(rz);
+      rz = setTimeout(() => UI.slideThumbs(true), 150);
     });
 
     // resposta ao toque (estilo iOS): o botão "afunda" enquanto está pressionado, por CSS (:active)

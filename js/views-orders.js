@@ -167,10 +167,10 @@
       .map((o) => {
         const end = (o.log || []).filter((e) => e.action === 'enviado' || e.action === 'voltou para aguardando envio' || e.action === 'finalizado' || e.action === 'cancelado').pop();
         const st = STATUS[o.status] || STATUS.aberto;
-        const what = o.items.map((i) => `${int(i.qty)}× ${esc(i.name)}`).join(', ');
+        const what = `<ul class="it-list">${o.items.map((i) => `<li><b>${int(i.qty)}×</b> ${esc(i.name)}</li>`).join('')}</ul>`;
         return `<tr>
           <td class="num"><b>#${o.num}</b>${o.ref ? `<br><small class="muted">${esc(o.ref)}</small>` : ''}</td>
-          <td>${what}${manager && o.customer ? `<br><small class="muted">${esc(o.customer)}</small>` : ''}</td>
+          <td>${what}${manager && o.customer ? `<small class="muted">${esc(o.customer)}</small>` : ''}</td>
           <td class="num">${dt(o.date)}</td>
           <td class="num">${o.due ? dueTxt(o.due) : '–'}</td>
           <td><span class="pill ${st.pill}">${st.label}</span></td>
