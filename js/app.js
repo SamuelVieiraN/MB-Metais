@@ -54,7 +54,7 @@
     $('#login-screen').innerHTML = `
       <section class="login-art" aria-hidden="true">
         <div class="login-art-inner">
-          <div class="login-logo">${icons.drop}</div>
+          <img class="login-logo" src="img/logo-mb-escuro.svg" alt="M&amp;B Metais" />
           <h2>Estoque &amp; Montagem</h2>
           <p>Do estoque de peças ao produto final, num só lugar.</p>
           <ul>
@@ -67,7 +67,7 @@
       <section class="login-panel">
         <div class="login-card">
           <div class="lc-head">
-            <span class="lc-logo">${icons.drop}</span>
+            <span class="lc-logo"><img class="logo-l" src="img/logo-mb.svg" alt="M&amp;B Metais" /><img class="logo-d" src="img/logo-mb-escuro.svg" alt="" /></span>
             <h1>Acesso da equipe</h1>
             <p class="muted">Entre com o e-mail e a senha cadastrados pela gerência.</p>
           </div>
@@ -249,7 +249,7 @@
   function applyTheme(dark, save) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const m = document.querySelector('meta[name=theme-color]');
-    if (m) m.setAttribute('content', dark ? '#0b171c' : '#084b58');
+    if (m) m.setAttribute('content', dark ? '#0a1626' : '#122e53');
     if (save) store.set('mb:tema', dark ? 'escuro' : 'claro');
     renderTopRight();
   }

@@ -528,3 +528,48 @@ body.loja { background: var(--soft); }
   .lj-theme, .lg-theme { min-height: 40px; }
   .lj-cols nav a, .lj-cols p a, .lj-copy a { display: inline-block; padding: 8px 0; }
 }
+
+/* ---------- identidade M&B (logos e paleta Pantone) ---------- */
+.lj-brand .logo-l, .lj-brand .logo-d { width: auto; height: 72px; }
+.lj-brand .logo-d { display: none; }
+:root[data-theme="dark"] .lj-brand .logo-l { display: none; }
+:root[data-theme="dark"] .lj-brand .logo-d { display: block; }
+.lj-brand .logo-l { display: block; }
+.lj-brand span b { display: none; }
+@media (max-width: 520px) { .lj-brand .logo-l, .lj-brand .logo-d { height: 52px; } }
+.au-logo { background: none; width: auto; height: auto; border-radius: 0; margin-bottom: 8px; }
+.au-logo .logo-mark { display: block; width: 36px; height: auto; }
+.lj-foot-logo { display: block; width: 104px; height: auto; margin: 0 0 12px; }
+.lj-art-icon img { width: 40%; height: auto; }
+.lg-brand .lg-drop { width: 22px; height: auto; color: inherit; }
+.lj-util { background: var(--pt-navy); }
+.lg-head { background: #0e2748; box-shadow: 0 2px 14px rgba(8, 24, 48, 0.28); }
+.lj-footmain { background: #0f2747; color: #cfdceb; }
+.lj-cols a { color: var(--pt-sky); }
+.lj-copy { background: #0a1c36; color: #8da5c2; }
+.lj-top { box-shadow: 0 2px 10px rgba(18, 46, 83, 0.07); }
+.au-seg button.on { box-shadow: 0 2px 8px rgba(18, 46, 83, 0.14); }
+dialog.auth::backdrop { background: rgba(8, 22, 44, 0.64); }
+.lj-slide.tone0 { background: radial-gradient(520px 260px at 95% 0%, rgba(91, 191, 207, 0.38), transparent 70%), linear-gradient(135deg, #d6f1ef, #f3fbfa); }
+.lj-slide.tone1 { background: radial-gradient(520px 260px at 95% 0%, rgba(25, 177, 162, 0.3), transparent 70%), linear-gradient(135deg, #dcf1f6, #f5fbfd); }
+.lj-slide.tone2 { background: radial-gradient(520px 260px at 95% 0%, rgba(0, 127, 120, 0.26), transparent 70%), linear-gradient(135deg, #d4ece9, #f2faf9); }
+.lj-slide.tone3 { background: radial-gradient(520px 260px at 95% 0%, rgba(18, 46, 83, 0.22), transparent 70%), linear-gradient(135deg, #dde6f2, #f4f7fb); }
+.lj-slide h1 { color: var(--pt-navy); }
+.lj-slide p { color: #3b5473; }
+.lj-slide .lj-eyebrow { color: #00595a; }
+.lj-bn-arrow { color: var(--pt-navy); }
+.lj-bn-dots button { background: rgba(18, 46, 83, 0.28); }
+:root[data-theme="dark"] .lj-util { background: #07111f; }
+:root[data-theme="dark"] .lj-slide.tone0 { background: radial-gradient(520px 260px at 95% 0%, rgba(25, 177, 162, 0.3), transparent 70%), linear-gradient(135deg, #0f2d4a, #0b1c33); }
+:root[data-theme="dark"] .lj-slide.tone1 { background: radial-gradient(520px 260px at 95% 0%, rgba(91, 191, 207, 0.25), transparent 70%), linear-gradient(135deg, #10304a, #0b1d33); }
+:root[data-theme="dark"] .lj-slide.tone2 { background: radial-gradient(520px 260px at 95% 0%, rgba(0, 160, 150, 0.28), transparent 70%), linear-gradient(135deg, #0d3340, #0a1f2f); }
+:root[data-theme="dark"] .lj-slide.tone3 { background: radial-gradient(520px 260px at 95% 0%, rgba(91, 130, 220, 0.25), transparent 70%), linear-gradient(135deg, #14264a, #0c162c); }
+:root[data-theme="dark"] .lj-slide p { color: #c3d4e2; }
+:root[data-theme="dark"] .lj-slide .lj-eyebrow { color: #cfeef4; }
+:root[data-theme="dark"] .lj-art-icon { color: #6fd6cb; }
+:root[data-theme="dark"] .lj-bn-arrow { background: rgba(13, 28, 51, 0.9); border-color: var(--line); color: #fff; }
+:root[data-theme="dark"] .dr header, :root[data-theme="dark"] .chk-head { background: #07111f; }
+.au-btn { background: linear-gradient(180deg, #0a948a, #007f78); box-shadow: 0 6px 16px rgba(0, 95, 91, 0.3); }
+.au-btn:hover { box-shadow: 0 10px 22px rgba(0, 95, 91, 0.38); }
+.lj-footmain .lj-foot-logo, .lg-head .lg-drop { filter: none; }
+:root[data-theme="dark"] .au-btn { background: linear-gradient(180deg, #19b1a2, #0d8c81); }

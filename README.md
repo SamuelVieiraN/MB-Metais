@@ -34,7 +34,7 @@ No modo online, a regra vale no servidor: custos e preços ficam em tabelas que 
 ## Planilhas (Excel)
 
 - **Exportar:** gera `estoque-AAAA-MM-DD.xlsx`. A opção de incluir custos/preços só aparece para o gerente.
-- **Importar (gerente):** aceita `.xlsx` ou `.csv`. Baixe o modelo na própria aba. Antes de aplicar, mostra uma prévia do que vai mudar e baixa uma cópia de segurança do estoque atual. Você escolhe se a quantidade da planilha **substitui** ou **soma** ao estoque.
+- **Importar (gerente):** aceita `.xlsx` ou `.csv`. Baixe o modelo na própria aba (`modelos/modelo-estoque-mb-metais.xlsx`: tem instruções, listas de escolha, exemplo e uma coluna "Conferência" que aponta erros; foi gerado por `tools/gerar_modelo_excel.py`). Antes de aplicar, mostra uma prévia do que vai mudar e baixa uma cópia de segurança do estoque atual. Você escolhe se a quantidade da planilha **substitui** ou **soma** ao estoque.
 - Arquivos `.xls` antigos precisam ser salvos como `.xlsx` no Excel.
 
 ## Colocar o login e o banco de dados online (Supabase)
@@ -149,3 +149,8 @@ tests/                testes (fixture-data.js = dados pequenos fixos dos testes)
 
 ## Próximos passos sugeridos
 Estoque de produto acabado, relatórios por período, alerta de reposição por e-mail.
+
+
+## Identidade visual e testes
+- Cores, logos, fontes e regras de uso: `docs/identidade-visual.md`. Tema claro é o padrão; o escuro é opcional.
+- Testes automáticos: `node tests/logic.test.js`, `node tests/sheets.test.js`. Testes de tela (precisam de Python + Playwright): inicie `python3 tests/e2e/serve.py 8099` e rode `python3 tests/e2e/app.py`, `python3 tests/e2e/xss.py`, `python3 tests/e2e/shots.py <pasta>` (fotos das telas nos dois temas) e `python3 tests/e2e/importar_modelo.py <planilha-preenchida.xlsx> modelos/modelo-estoque-mb-metais.xlsx`.

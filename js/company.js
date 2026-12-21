@@ -13,8 +13,8 @@ window.COMPANY = {
   name: 'M&B Industria e Comercio de Metais',
   cnpj: '44.702.361/0001-55',
   address: 'Rua A (Lot Laguna Park 6), 107 · Lagoa Redonda · Fortaleza/CE · CEP 60831-222',
-  email: '',
-  phone: '',
+  email: 'vendas@mbmetais.com.br',
+  phone: '(85) 99605-9874',
   whatsapp: '',
   // Encarregado pelo tratamento de dados pessoais (LGPD, art. 41). Pode ser o próprio dono.
   dpoName: '',

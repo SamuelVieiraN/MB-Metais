@@ -3,7 +3,7 @@
 (function () {
   try {
     var t = localStorage.getItem('mb:tema');
-    if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    if (t !== 'escuro') t = 'claro'; // padrão: tema claro; o escuro só se a pessoa escolher
     document.documentElement.dataset.theme = t === 'escuro' ? 'dark' : 'light';
     if (localStorage.getItem('mb:menu') === 'min') document.documentElement.classList.add('sb-min');
   } catch (e) {

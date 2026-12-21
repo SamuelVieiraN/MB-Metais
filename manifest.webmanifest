@@ -1,0 +1,14 @@
+{
+  "name": "M&B Metais · Estoque e Montagem",
+  "short_name": "M&B Metais",
+  "description": "Estoque, montagem e pedidos da M&B Metais.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#122e53",
+  "theme_color": "#122e53",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

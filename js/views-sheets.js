@@ -283,8 +283,15 @@
       App.download(blob, `estoque-${stamp()}${finance ? '-com-valores' : ''}.xlsx`);
       toast(finance ? 'Planilha gerada, com valores financeiros.' : 'Planilha gerada.');
     },
-    'sheet-template': () => {
-      App.download(X.build(S.buildTemplate()), 'modelo-importacao-estoque.xlsx');
+    'sheet-template': async () => {
+      // modelo completo (instruções, listas e conferência de erros); se não carregar, gera o modelo simples
+      try {
+        const r = await fetch('modelos/modelo-estoque-mb-metais.xlsx', { cache: 'no-cache' });
+        if (!r.ok) throw new Error('modelo');
+        App.download(await r.blob(), 'modelo-estoque-mb-metais.xlsx');
+      } catch (e) {
+        App.download(X.build(S.buildTemplate()), 'modelo-importacao-estoque.xlsx');
+      }
     },
     'sheet-cancel': () => {
       imp = null;

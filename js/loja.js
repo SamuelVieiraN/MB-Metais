@@ -215,7 +215,7 @@
         <div>${icons.truck}<span><b>Entrega combinada</b>Frete e prazo informados na proposta</span></div>
       </div></div>
       <div class="lj-footmain"><div class="lj-wrap lj-cols">
-        <section><h4>${esc(co.name || 'M&B Metais')}</h4><p>CNPJ ${esc(co.cnpj || '')}</p><p>${esc(co.address || '')}</p></section>
+        <section><img class="lj-foot-logo" src="img/logo-mb-escuro.svg" alt="${esc(co.name || 'M&B Metais')}" /><p>CNPJ ${esc(co.cnpj || '')}</p><p>${esc(co.address || '')}</p></section>
         <section><h4>Atendimento</h4>
           <p>Telefone: ${fill(co.phone)}</p>
           <p>E-mail: ${co.email ? `<a href="mailto:${esc(co.email)}">${esc(co.email)}</a>` : fill('')}</p>
@@ -306,7 +306,7 @@
     const custom = Array.isArray(CO.banners) && CO.banners.length ? CO.banners : null;
     if (custom) return custom.map((b, i) => ({ tone: i % 4, eyebrow: b.eyebrow || '', title: b.title || '', text: b.text || '', cta: b.cta || 'Ver produtos', act: 'browse', icon: icons.store }));
     const list = [
-      { tone: 0, eyebrow: 'Fabricação própria em metal', title: 'Torneiras, duchas e acessórios para a sua obra', text: 'Escolha os produtos e envie a sua solicitação. Nossa equipe confirma preço, prazo e disponibilidade com você.', cta: 'Ver produtos', act: 'browse', icon: icons.drop },
+      { tone: 0, eyebrow: 'Fabricação própria em metal', title: 'Torneiras, duchas e acessórios para a sua obra', text: 'Escolha os produtos e envie a sua solicitação. Nossa equipe confirma preço, prazo e disponibilidade com você.', cta: 'Ver produtos', act: 'browse', icon: '<img src="img/marca.svg" alt="" />' },
     ];
     if (ready.length) list.push({ tone: 1, eyebrow: 'Pronta entrega', title: 'Produtos montados, prontos para sair', text: 'Confira os modelos que já estão montados e disponíveis agora.', cta: 'Ver pronta entrega', act: 'ready', photos: ready.map((p) => p.photos[0]), icon: icons.box });
     list.push(
@@ -844,7 +844,7 @@
   const captchaToken = () => (turnstileId !== null && root.turnstile ? root.turnstile.getResponse(turnstileId) : '');
 
   // moldura das janelas de entrar / criar conta (estilo de painel profissional)
-  const authLogo = `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14.2 6 20.5a10 10 0 0 0 20 0C26 14.2 16 3 16 3z" fill="currentColor"/><path d="M11.5 20.8a4.6 4.6 0 0 0 4.2 4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const authLogo = `<img class="logo-mark" src="img/marca.svg" alt="" />`;
   const pwField = (name, auto, extra) => `<span class="au-field">${icons.lock}<input name="${name}" type="password" autocomplete="${auto}" placeholder="${name === 'password2' ? 'Repita a senha' : 'Digite sua senha'}" ${extra || ''} required /><button type="button" class="au-eye" data-act="toggle-pass" aria-label="Mostrar ou ocultar a senha">${icons.eye}</button></span>`;
   const PW_RULES = [
     ['len', 'Pelo menos 10 caracteres', (p) => p.length >= 10],

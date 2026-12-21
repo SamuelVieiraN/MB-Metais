@@ -41,7 +41,7 @@
   const title = h1 ? h1.textContent : 'Informações legais';
   const sub = main.querySelector('h1 + p.muted');
   const draft = main.querySelector('.draft');
-  const drop = '<svg class="lg-drop" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14.2 6 20.5a10 10 0 0 0 20 0C26 14.2 16 3 16 3z" fill="currentColor"/></svg>';
+  const drop = '<img class="lg-drop" src="img/marca.svg" alt="" />';
   const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
 
   // índice: usa os títulos de seção (h2) e dá um id a cada um
