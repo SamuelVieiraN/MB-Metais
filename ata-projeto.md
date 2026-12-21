@@ -191,3 +191,6 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Corrigido: a pílula deslizante usava a classe `.thumb`, igual à da miniatura de foto das Peças, e deformou os ícones de foto. Agora é `.seg-thumb`.
 - A pílula "transfere" a seleção: sai do item anterior e desliza até o novo (0,34 s, curva suave sem lentidão). Vale para abas internas, menu lateral, barra de abas do celular, Produtos/Peças e filtros (chips). Só anima na mesma tela; recalcula ao redimensionar.
 - Pedidos: "O que foi pedido" virou lista, um produto por linha, com a quantidade alinhada.
+
+## 21/12/2026 (tarde) — Busca na Simulação
+- Campo de busca no topo de "Quanto montar": filtra por nome, código ou categoria, sem diferenciar acentos/maiúsculas. Quantidades já digitadas ficam guardadas mesmo fora do filtro (aviso mostra quantos).

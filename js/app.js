@@ -22,6 +22,7 @@
     filter: '',
     partFilter: '',
     prodFilter: '',
+    simFilter: '',
     category: '',
     simPlan: {},
     tabs: [],
@@ -170,7 +171,7 @@
   async function enter(user) {
     App.user = user;
     App.tab = 'hoje';
-    App.filter = App.partFilter = App.category = App.prodFilter = '';
+    App.filter = App.partFilter = App.category = App.prodFilter = App.simFilter = '';
     App.mtSearch = '';
     App.simPlan = {};
     App.buyPlan = {};
@@ -1013,19 +1014,32 @@
   // =====================================================================
   //  Simulação
   // =====================================================================
-  function viewSimulacao() {
-    const manager = App.isManager();
+  const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Linhas da simulação, filtradas por nome, código ou categoria (sem ligar para acento).
+  function simRowsHtml() {
     const stock = L.stockMap(App.state.parts);
-    const rows = App.state.products
+    const q = norm(App.simFilter).trim();
+    const list = App.state.products.filter((p) => !q || norm([p.name, p.code, p.category].join(' ')).includes(q));
+    const hidden = Object.keys(App.simPlan).filter((id) => !list.some((p) => p.id === id)).length;
+    const rows = list
       .map((p) => {
         const { max } = L.maxProducible(p, stock);
         return `<div class="sim-row">
-          <label for="sim-${p.id}"><b>${esc(p.name)}</b></label>
+          <label for="sim-${p.id}"><b>${esc(p.name)}</b>${p.code ? `<span class="hint sim-code">${esc(p.code)}</span>` : ''}</label>
           <input id="sim-${p.id}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-sim="${p.id}" value="${App.simPlan[p.id] || ''}" />
           <small>Máximo isolado: ${int(max)} · <button class="link-btn" data-action="sim-max" data-id="${p.id}">usar máximo</button></small>
         </div>`;
       })
       .join('');
+    if (!App.state.products.length) return '<p class="empty">Cadastre produtos para simular.</p>';
+    return (
+      (rows || '<p class="empty">Nenhum produto encontrado para essa busca.</p>') +
+      (hidden ? `<p class="muted sim-hidden">${int(hidden)} produto(s) com quantidade ficam fora desta busca, mas continuam na simulação.</p>` : '')
+    );
+  }
+
+  function viewSimulacao() {
+    const manager = App.isManager();
     return `
       <section class="page-head">
         <div>
@@ -1036,7 +1050,8 @@
       <div class="sim-layout">
         <div class="card">
           <h2>Quanto montar</h2>
-          ${rows || '<p class="empty">Cadastre produtos para simular.</p>'}
+          <input class="search sim-search" id="sim-filter" type="search" placeholder="Buscar por nome, código ou categoria…" value="${esc(App.simFilter)}" aria-label="Buscar produto na simulação" autocomplete="off" />
+          <div id="sim-rows">${simRowsHtml()}</div>
           <div class="actions" style="margin-top:12px"><button class="btn small" data-action="sim-clear">Limpar</button></div>
         </div>
         <div id="sim-result"></div>
@@ -1401,7 +1416,8 @@
     },
     'sim-clear': () => {
       App.simPlan = {};
-      $$('[data-sim]').forEach((i) => (i.value = ''));
+      const rb = $('#sim-rows');
+      if (rb) rb.innerHTML = simRowsHtml();
       renderSimResult();
     },
     'sim-apply': () => applySimulation(),
@@ -1504,6 +1520,10 @@
         App.prodFilter = t.value;
         const grid = $('#prod-grid');
         if (grid) grid.innerHTML = prodCardsHtml();
+      } else if (t.id === 'sim-filter') {
+        App.simFilter = t.value;
+        const box = $('#sim-rows');
+        if (box) box.innerHTML = simRowsHtml();
       } else if (t.id === 'part-filter') {
         App.partFilter = t.value;
         const body = $('#parts-body');

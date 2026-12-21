@@ -943,3 +943,7 @@ dialog::backdrop { background: rgba(10, 22, 38, 0.42); backdrop-filter: blur(6px
 .it-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 3px; }
 .it-list li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); line-height: 1.35; }
 .it-list b { color: var(--brand-ink); text-align: right; padding-right: 0.5em; }
+
+.sim-search { width: 100%; margin: 4px 0 8px; }
+.sim-code { display: block; font-weight: 400; }
+.sim-hidden { font-size: 0.85rem; margin: 10px 0 0; }
