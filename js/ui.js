@@ -157,5 +157,37 @@
     });
   }
 
-  root.UI = { esc, brl, int, pct, $, $$, uuid, icons, toast, openModal, closeModal, confirmBox };
+  // ---------- seletor com "pílula" que desliza (estilo iOS) ----------
+  // Cada barra (abas internas, Produtos/Peças...) ganha uma pílula que anda do item
+  // anterior até o novo, em vez de trocar de cor de repente.
+  const thumbPos = {};
+  function slideThumbs() {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [['.subtabs', '[aria-current="page"]'], ['.mv-tabs', '[aria-selected="true"]']].forEach(([sel, cur]) => {
+      const bar = $(sel);
+      if (!bar) return;
+      const item = bar.querySelector(cur);
+      if (!item) return;
+      let thumb = bar.querySelector('.thumb');
+      if (!thumb) {
+        thumb = document.createElement('span');
+        thumb.className = 'thumb';
+        thumb.setAttribute('aria-hidden', 'true');
+        bar.prepend(thumb);
+      }
+      const to = { x: item.offsetLeft, w: item.offsetWidth };
+      const from = thumbPos[sel];
+      thumbPos[sel] = to;
+      const put = (p) => (thumb.style.cssText = `transform:translateX(${p.x}px);width:${p.w}px`);
+      if (!from || calm) return put(to);
+      put(from);
+      void thumb.offsetWidth;
+      thumb.classList.add('go');
+      put(to);
+      const sc = bar.scrollWidth > bar.clientWidth ? item : null;
+      if (sc && sc.scrollIntoView) sc.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
+  root.UI = { slideThumbs, esc, brl, int, pct, $, $$, uuid, icons, toast, openModal, closeModal, confirmBox };
 })(typeof self !== 'undefined' ? self : this);

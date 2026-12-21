@@ -310,6 +310,23 @@
   };
   App.lastInGroup = App.lastInGroup || {};
 
+  // Barra de abas do celular (estilo iOS): 4 atalhos + "Mais", que abre o menu completo.
+  function renderTabbar(groups, cur) {
+    const bar = $('#tabbar');
+    if (!bar) return;
+    const want = ['hoje', 'pedidos', 'estoque', 'producao'];
+    const main = want.map((id) => groups.find((g) => g.id === id)).filter(Boolean);
+    const inMain = main.some((g) => g.id === cur.id);
+    bar.innerHTML =
+      main
+        .map((g) => {
+          const target = g.id === cur.id ? App.tab : App.lastInGroup[g.id] || g.tabs[0].id;
+          return `<button class="tb-item" data-tab="${target}" data-group="${g.id}" ${g.id === cur.id ? 'aria-current="page"' : ''}>${icons[g.icon] || icons.file}<span>${g.label}</span></button>`;
+        })
+        .join('') +
+      `<button class="tb-item" data-action="sb-open" ${inMain ? '' : 'aria-current="page"'} aria-label="Mais opções do menu">${icons.menu}<span>${inMain ? 'Mais' : esc(cur.label)}</span></button>`;
+  }
+
   function renderTabs() {
     const tabs = visibleTabs();
     if (!tabs.some((t) => t.id === App.tab)) App.tab = 'hoje';
@@ -328,6 +345,7 @@
             .map((t) => `<button class="subtab" data-tab="${t.id}" ${t.id === App.tab ? 'aria-current="page"' : ''}>${t.label}</button>`)
             .join('')}</div>`
         : '';
+    renderTabbar(groups, cur);
     const tt = $('#top-title');
     if (tt) tt.innerHTML = `<b>${esc(cur.label)}</b>${cur.tabs.length > 1 ? `<span class="crumb">${icons.chevR}${esc((cur.tabs.find((t) => t.id === App.tab) || {}).label || '')}</span>` : ''}`;
   }
@@ -345,11 +363,18 @@
       if (tab.after) tab.after();
     }
     renderFoot();
+    UI.slideThumbs();
     if (animate) {
+      // transição estilo iOS: avançar entra pela direita, voltar entra pela esquerda
+      const order = visibleTabs().map((t) => t.id);
+      const a = order.indexOf(App._prevTab);
+      const b = order.indexOf(App.tab);
+      view.dataset.dir = App._prevTab === App.tab || a < 0 ? 'none' : b > a ? 'fwd' : 'back';
       view.classList.remove('enter');
       void view.offsetWidth;
       view.classList.add('enter');
     }
+    App._prevTab = App.tab;
   };
 
   function renderFoot() {
@@ -1429,19 +1454,7 @@
         .catch((err) => toast((err && err.message) || 'Algo deu errado.', 'error'));
     });
 
-    // efeito de "onda" no clique (só enfeite; respeita quem prefere menos movimento)
-    document.addEventListener('pointerdown', (e) => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const el = e.target.closest('.tab, .subtab, .btn, .chip, .hoje-btn, .icon-top, .side-link, .cal-day');
-      if (!el || el.disabled) return;
-      const r = el.getBoundingClientRect();
-      const size = Math.max(r.width, r.height) * 1.6;
-      const s = document.createElement('span');
-      s.className = 'ripple';
-      s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-      el.appendChild(s);
-      setTimeout(() => s.remove(), 650);
-    });
+    // resposta ao toque (estilo iOS): o botão "afunda" enquanto está pressionado, por CSS (:active)
 
     document.addEventListener('submit', (e) => {
       if (e.target.id === 'login-form') {

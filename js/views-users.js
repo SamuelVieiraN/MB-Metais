@@ -59,7 +59,7 @@
         <ol class="steps">
           <li>No painel do Supabase, abra <b>Authentication → Users → Add user</b>.</li>
           <li>Informe e-mail e senha e marque <b>Auto Confirm User</b>.</li>
-          <li>Volte aqui, clique em <b>Atualizar lista</b> e ajuste o perfil. Todo usuário novo começa como <b>Funcionário</b>.</li>
+          <li>Volte aqui, use <b>Atualizar lista</b> e ajuste o perfil. Todo usuário novo começa como <b>Funcionário</b>.</li>
         </ol>
         <p class="hint">Para trocar a senha de alguém, use o mesmo painel (Authentication → Users).</p>
       </div>`;

@@ -818,3 +818,121 @@ code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size:
 .boot-mark { width: 56px; height: auto; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: 0.45; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1); } }
 @media (max-width: 900px) { .lc-logo { display: none; } }
+
+/* =====================================================================
+   Acabamento estilo iOS (botões, transições, janelas, avisos, barra de abas)
+   Movimento curto e com propósito; tudo some para quem pede menos movimento.
+   ===================================================================== */
+:root {
+  --spring: cubic-bezier(0.32, 1.25, 0.5, 1);   /* leve "mola" ao soltar */
+  --ios-out: cubic-bezier(0.22, 1, 0.36, 1);    /* desacelera suave */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+button, .btn, .tab, .subtab, .chip, .tb-item { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2 { letter-spacing: -0.02em; }
+
+/* botões: cantos suaves, "afunda" ao pressionar e volta com mola */
+.btn { border-radius: 12px; transition: transform 0.35s var(--spring), opacity 0.2s, box-shadow 0.25s var(--ios-out), background 0.2s, color 0.2s, border-color 0.2s; }
+.btn:active, .subtab:active, .chip:active, .hoje-btn:active, .icon-top:active, .tb-item:active {
+  transform: scale(0.96); opacity: 0.82; transition-duration: 0.08s, 0.08s, 0.08s, 0.2s, 0.2s, 0.2s;
+}
+.btn.primary { border-color: transparent; box-shadow: 0 1px 2px rgba(0, 95, 91, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.btn.big { border-radius: 14px; min-height: 48px; }
+.icon-btn { border-radius: 10px; transition: transform 0.35s var(--spring), background 0.2s, color 0.2s, border-color 0.2s; }
+.icon-btn:active { transform: scale(0.9); }
+.chip { transition: transform 0.35s var(--spring), background 0.2s, color 0.2s, border-color 0.2s; }
+@media (hover: none) {
+  .btn:hover, .subtab:hover, .tab:hover, .chip:hover, .card:hover { transform: none; }
+}
+@media (pointer: coarse) {            /* alvo de toque mínimo de 44 pt (diretriz da Apple) */
+  .btn { min-height: 44px; }
+  .btn.small { min-height: 40px; padding: 8px 14px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .subtab { min-height: 40px; }
+  input, select, textarea { font-size: 16px; }   /* o iPhone não dá zoom ao tocar no campo */
+  .chip { min-height: 40px; }
+}
+
+/* abas internas e seletor Produtos/Peças: pílula que desliza */
+.subtabs, .mv-tabs { position: relative; }
+.thumb { position: absolute; left: 0; border-radius: 999px; background: var(--brand); box-shadow: 0 4px 12px rgba(0, 127, 120, 0.3); pointer-events: none; z-index: 0; }
+.thumb.go { transition: transform 0.42s var(--spring), width 0.42s var(--spring); }
+.subtabs .thumb { top: 10px; height: calc(100% - 20px); }
+.mv-tabs .thumb { top: 4px; height: calc(100% - 8px); }
+.subtab, .mv-tab { position: relative; z-index: 1; }
+.subtab[aria-current="page"], .mv-tab[aria-selected="true"] { background: transparent; box-shadow: none; color: #fff; }
+.subtab[aria-current="page"]:hover, .mv-tab[aria-selected="true"]:hover { background: transparent; }
+.mv-tab { transition: color 0.2s, transform 0.3s var(--spring); }
+.mv-tab:active { transform: scale(0.96); }
+.ripple { display: none; }
+
+/* troca de tela: avançar entra pela direita, voltar entra pela esquerda */
+#view.enter { animation: rise 0.34s var(--ios-out) both; }
+#view.enter[data-dir="fwd"] { animation-name: in-fwd; }
+#view.enter[data-dir="back"] { animation-name: in-back; }
+@keyframes in-fwd { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes in-back { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+
+/* interruptor com mola */
+.tgl-track { transition: background 0.25s ease; }
+.tgl-knob { transition: transform 0.35s var(--spring), width 0.2s; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), 0 1px 1px rgba(0, 0, 0, 0.2); }
+.tgl:active .tgl-knob { width: 34px; }
+.tgl input:checked:active + .tgl-track .tgl-knob { transform: translateX(14px); }
+
+/* janelas: no celular viram folha que sobe de baixo */
+dialog { border-radius: 20px; }
+dialog[open] { animation: pop 0.32s var(--ios-out) both; }
+dialog::backdrop { background: rgba(10, 22, 38, 0.42); backdrop-filter: blur(6px) saturate(1.2); -webkit-backdrop-filter: blur(6px) saturate(1.2); }
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+@media (max-width: 640px) {
+  dialog, dialog.wide, dialog.confirm, dialog.lightbox {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh;
+    padding-bottom: var(--safe-b);
+  }
+  dialog[open] { animation: sheet 0.4s var(--ios-out) both; }
+  dialog:not(.confirm)::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 3px; background: var(--line-strong); margin: 8px auto 0; opacity: 0.8; }
+  dialog.confirm { border-radius: 22px; margin: auto 12px calc(12px + var(--safe-b)); width: calc(100% - 24px); }
+  dialog.confirm[open] { animation: pop 0.32s var(--ios-out) both; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-actions .btn { width: 100%; min-height: 48px; }
+}
+
+/* aviso: cápsula translúcida que desce do topo */
+#toast {
+  top: calc(12px + var(--safe-t)); bottom: auto; transform: translate(-50%, -24px) scale(0.96); border-radius: 999px; padding: 12px 20px;
+  background: rgba(18, 46, 83, 0.88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition: opacity 0.25s, transform 0.45s var(--spring); text-align: center;
+}
+#toast.show { transform: translate(-50%, 0) scale(1); }
+#toast.error { background: rgba(190, 52, 44, 0.92); }
+:root[data-theme="dark"] #toast { background: rgba(27, 53, 88, 0.85); }
+
+/* barra de abas do celular (estilo iOS) */
+.tabbar { display: none; }
+@media (max-width: 900px) {
+  .tabbar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 6px 6px calc(6px + var(--safe-b));
+    background: var(--topbar-bg); border-top: 1px solid var(--line-soft);
+    backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  }
+  .tb-item {
+    flex: 1; display: grid; justify-items: center; gap: 2px; padding: 5px 2px 3px; min-height: 49px; border: 0; background: none; font: inherit;
+    font-size: 0.66rem; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 12px; min-width: 0;
+    transition: color 0.2s, transform 0.35s var(--spring);
+  }
+  .tb-item .ico { width: 24px; height: 24px; transition: transform 0.4s var(--spring); }
+  .tb-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tb-item[aria-current="page"] { color: var(--brand); }
+  .tb-item[aria-current="page"] .ico { transform: translateY(-1px) scale(1.12); }
+  main { padding-bottom: calc(86px + var(--safe-b)); }
+  .foot { padding-bottom: calc(80px + var(--safe-b)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb.go { transition: none; }
+  #view.enter { animation: none; }
+  dialog[open] { animation: none; }
+}
+.shell { overflow-x: clip; }

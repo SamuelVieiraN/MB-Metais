@@ -1055,7 +1055,7 @@
       openDlg(`<form method="dialog" style="padding:26px;text-align:center">
         <div class="hoje-ico" style="margin:0 auto 10px">${icons.mail}</div>
         <h2>Confirme o seu e-mail</h2>
-        <p class="muted">Enviamos um link para <b>${esc(email)}</b>. Clique nele para ativar a conta e depois volte aqui para entrar. Se não aparecer, olhe a caixa de spam.</p>
+        <p class="muted">Enviamos um link para <b>${esc(email)}</b>. Abra o link para ativar a conta e depois volte aqui para entrar. Se não aparecer, olhe a caixa de spam.</p>
         <div class="modal-actions" style="justify-content:center"><button type="button" class="btn primary" data-act="close">Entendi</button></div>
       </form>`);
     } catch (e) {

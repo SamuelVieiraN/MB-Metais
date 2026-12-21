@@ -47,3 +47,6 @@ O tema **claro é o padrão**, mesmo que o aparelho esteja em modo escuro. O esc
 6. Botão "instalar no celular" (o ícone e o manifesto já estão prontos).
 7. Fotos dos produtos com fundo padronizado e selo discreto da marca.
 8. Cartão digital da empresa (QR para a loja e WhatsApp), igual ao cartão impresso do Marcos.
+
+## Acabamento estilo iOS (21/12/2026)
+Bloco final de `css/style.css` ("Acabamento estilo iOS"). Variáveis: `--spring` (mola leve), `--ios-out` (desacelera). Pílula deslizante: `UI.slideThumbs()` em `js/ui.js`. Barra de abas do celular: `renderTabbar()` em `js/app.js`. Ícones: SF Symbols não pode ser usado em site; seguimos com SVG próprio.

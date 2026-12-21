@@ -174,3 +174,15 @@ Mostruário com fotos, Peças, Produtos (ficha técnica e montagem), Simulação
 - Dados da empresa do cartão: telefone (85) 99605-9874 e e-mail vendas@mbmetais.com.br preenchidos em `js/company.js` (WhatsApp ainda vazio, depende de confirmação).
 - Modelo de planilha de estoque: `modelos/modelo-estoque-mb-metais.xlsx` (Leia-me, Peças, Produtos, Ficha técnica, Exemplo; listas, validações e coluna "Conferência"). O botão "Baixe a planilha modelo" do sistema entrega esse arquivo. Gerador: `tools/gerar_modelo_excel.py`.
 - Revisão: corrigida rolagem lateral da tela Reposição no celular; botão Entrar da loja na cor da marca. Testes de tela agora ficam no repositório (`tests/e2e/`).
+
+## 21/12/2026 — Acabamento estilo iOS (clientes usam iPhone)
+- Referências consultadas: Apple HIG (botões: alvo mínimo 44×44 pt; movimento breve, com propósito e opcional), Apple Style Guide (textos: "toque", evitar "clique/toggle"), página de recursos de design (UI Kit/ícones), SF Symbols (licença Apple: **não pode ser embutido em site**; mantidos os ícones SVG próprios, traço fino) e guia de Segurança da Plataforma Apple.
+- Botões: afundam ao pressionar (escala 0,96) e voltam com leve mola; cantos 12 px; 44 px de altura em telas de toque; sem "pulo" no hover em celular; campos com 16 px (iPhone não dá zoom).
+- Abas internas e Produtos/Peças: pílula que desliza até o item novo (`UI.slideThumbs`).
+- Troca de tela: entra pela direita ao avançar e pela esquerda ao voltar; sem animação se o aparelho pede menos movimento.
+- Janelas: no celular viram folha que sobe de baixo, com "alça" e fundo desfocado; botões em largura total.
+- Avisos: cápsula translúcida que desce do topo. Interruptor com mola.
+- Celular: barra de abas inferior (Hoje, Pedidos, Estoque, Produção, Mais), com vidro desfocado e respeito à área segura do iPhone (`viewport-fit=cover`).
+- Textos: removido "Clique" de duas mensagens. Efeito de "onda" (Material) removido.
+- Segurança (guia Apple): já atendidos — `autocomplete` correto (usuário/senha/código de 2 fatores), 2FA do gerente, limite de tentativas. Ideia futura: chaves de acesso (passkeys/WebAuthn) para o gerente, quando o Supabase oferecer suporte estável.
+- Limite: testado no Chromium (390 px); não há Safari/iPhone real no ambiente — conferir no aparelho. Vibração (haptics) não existe no Safari do iPhone.
