@@ -996,3 +996,9 @@ dialog::backdrop { background: rgba(10, 22, 38, 0.42); backdrop-filter: blur(6px
   .login-art { grid-template-rows: auto; padding: 22px 24px; background: #122e53; }
   .login-art .login-logo { margin: 0; width: 84px; }
 }
+
+.login-art { z-index: 1; }
+.la-curves { right: -4px; left: 0; width: calc(100% + 4px); }   /* cobre a emenda entre os dois painéis */
+.login-screen, #login-screen { background: var(--bg); }
+.la-curves { overflow: visible; }
+.login-art { overflow: visible; }

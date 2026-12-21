@@ -55,10 +55,9 @@
     $('#login-screen').innerHTML = `
       <section class="login-art" aria-hidden="true">
         <svg class="la-curves" viewBox="0 0 600 900" preserveAspectRatio="none" focusable="false">
-          <path d="M 410 0 C 290 300 330 720 480 900 L 600 900 L 600 0 Z" fill="#2d6b6e" />
-          <path d="M 455 0 C 345 300 385 700 545 900 L 600 900 L 600 0 Z" fill="#4fc7c9" />
-          <path d="M 545 0 C 445 280 475 640 600 880 L 600 0 Z" fill="var(--bg)" />
-          <path d="M 600 880 L 600 900 L 545 900 Z" fill="var(--bg)" />
+          <path d="M 410 0 C 290 300 330 720 480 900 L 590 900 L 590 0 Z" fill="#2d6b6e" />
+          <path d="M 455 0 C 345 300 385 700 545 900 L 590 900 L 590 0 Z" fill="#4fc7c9" />
+          <path d="M 545 0 C 445 280 470 650 545 900 L 700 900 L 700 0 Z" fill="var(--bg)" />
         </svg>
         <img class="login-logo" src="img/logo-mb-escuro.svg" alt="" />
         <ul class="la-contact">
